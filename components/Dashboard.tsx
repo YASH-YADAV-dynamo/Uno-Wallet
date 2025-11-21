@@ -65,7 +65,7 @@ export default function Dashboard() {
                   <Wallet className="w-5 h-5 md:w-6 md:h-6 text-white" />
                 </div>
                 <span className="text-lg md:text-xl lg:text-2xl font-bold bg-gradient-to-r from-cyan-200 via-purple-200 to-violet-200 bg-clip-text text-transparent" style={{fontFamily: 'var(--font-space-grotesk)'}}>
-                  Tanki Wallet
+                  Uno-Wallet
                 </span>
               </div>
             </div>

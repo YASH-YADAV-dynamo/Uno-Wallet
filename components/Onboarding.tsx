@@ -79,7 +79,7 @@ export default function Onboarding({ onComplete }: { onComplete: () => void }) {
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-violet-500 mb-4 shadow-lg shadow-purple-500/50">
               <Wallet className="w-10 h-10 text-white" />
             </div>
-            <h1 className="text-3xl font-bold text-white mb-2">Tanki Wallet</h1>
+            <h1 className="text-3xl font-bold text-white mb-2">Uno-Wallet</h1>
             <p className="text-purple-300">Your non-custodial crypto wallet</p>
           </div>
 
@@ -284,7 +284,7 @@ export default function Onboarding({ onComplete }: { onComplete: () => void }) {
               {/* Download Button */}
               <button
                 onClick={() => {
-                  const content = `Tanki Wallet - Recovery Phrase Backup\n\n` +
+                  const content = `Uno-Wallet - Recovery Phrase Backup\n\n` +
                     `IMPORTANT: Keep this file secure and private!\n` +
                     `Never share your recovery phrase with anyone.\n\n` +
                     `Recovery Phrase:\n${mnemonic}\n\n` +
@@ -299,7 +299,7 @@ export default function Onboarding({ onComplete }: { onComplete: () => void }) {
                   const url = URL.createObjectURL(blob);
                   const a = document.createElement('a');
                   a.href = url;
-                  a.download = `tanki-wallet-recovery-phrase-${Date.now()}.txt`;
+                  a.download = `uno-wallet-recovery-phrase-${Date.now()}.txt`;
                   document.body.appendChild(a);
                   a.click();
                   document.body.removeChild(a);

@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tanki Wallet - Non-Custodial Crypto Wallet",
+  title: "UNO-Wallet - Non-Custodial Crypto Wallet",
   description: "A secure, non-custodial cryptocurrency wallet for EVM networks",
 };
 

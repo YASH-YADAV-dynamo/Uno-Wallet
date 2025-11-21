@@ -136,7 +136,7 @@ export default function SettingsModal({ onClose }: { onClose: () => void }) {
                     <div className="flex space-x-2">
                       <button
                         onClick={() => {
-                          const content = `Tanki Wallet - Recovery Phrase Backup\n\n` +
+                          const content = `Uno-Wallet - Recovery Phrase Backup\n\n` +
                             `IMPORTANT: Keep this file secure and private!\n` +
                             `Never share your recovery phrase with anyone.\n\n` +
                             `Recovery Phrase:\n${wallet.mnemonic}\n\n` +
@@ -151,7 +151,7 @@ export default function SettingsModal({ onClose }: { onClose: () => void }) {
                           const url = URL.createObjectURL(blob);
                           const a = document.createElement('a');
                           a.href = url;
-                          a.download = `tanki-wallet-recovery-phrase-${Date.now()}.txt`;
+                          a.download = `uno-wallet-recovery-phrase-${Date.now()}.txt`;
                           document.body.appendChild(a);
                           a.click();
                           document.body.removeChild(a);
