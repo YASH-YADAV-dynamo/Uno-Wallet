@@ -3,13 +3,15 @@
 import { useState, useEffect } from 'react';
 import { useWallet } from '@/contexts/WalletContext';
 import { formatAddress, formatAddress as formatAddr } from '@/lib/wallet/utils';
-import { Copy, LogOut, Send, Download, Settings, RefreshCw, ChevronDown, Wallet, Network, Eye, EyeOff, TrendingUp, Home } from 'lucide-react';
+import { Copy, LogOut, Send, Download, Settings, RefreshCw, ChevronDown, Wallet, Network, Eye, EyeOff, TrendingUp, Home, Coins } from 'lucide-react';
 import SendModal from './SendModal';
 import ReceiveModal from './ReceiveModal';
 import NetworkSelector from './NetworkSelector';
 import SettingsModal from './SettingsModal';
 import TransactionHistory from './TransactionHistory';
 import TrendingTokens from './TrendingTokens';
+import TokenFactoryModal from './TokenFactoryModal';
+import MyTokensAssets from './MyTokensAssets';
 
 export default function Dashboard() {
   const { wallet, lockWallet, balance, currentNetwork, refreshBalance, isLoading } = useWallet();
@@ -18,6 +20,7 @@ export default function Dashboard() {
   const [showNetwork, setShowNetwork] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showTrending, setShowTrending] = useState(false);
+  const [showTokenFactory, setShowTokenFactory] = useState(false);
   const [showBalance, setShowBalance] = useState(true);
   const [copied, setCopied] = useState(false);
 
@@ -118,8 +121,18 @@ export default function Dashboard() {
             </div>
             <p className="text-cyan-400 font-semibold mb-6 md:mb-8 text-base md:text-lg">{currentNetwork.currencySymbol}</p>
             
+            <div className="flex items-center justify-center mb-6 md:mb-8">
+              <button
+                onClick={() => setShowTokenFactory(true)}
+                className="flex items-center justify-center space-x-3 bg-gradient-to-r from-cyan-600 via-purple-600 to-violet-600 hover:from-cyan-700 hover:via-purple-700 hover:to-violet-700 text-white font-bold px-8 md:px-10 py-4 md:py-5 rounded-2xl transition-all duration-300 ease-out shadow-2xl shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:scale-105 active:scale-95 text-base md:text-lg will-change-transform"
+              >
+                <Coins className="w-6 h-6 md:w-7 md:h-7" />
+                <span>Create Custom Token</span>
+              </button>
+            </div>
+            
             <div className="flex items-center justify-center space-x-2 md:space-x-3 mb-6 md:mb-8 flex-wrap gap-2">
-              <div className="bg-black/60 rounded-xl px-3 md:px-4 py-2 md:py-2.5 border border-cyan-500/40 max-w-full">
+              <div className="bg-black/60 rounded-xl px-3 md:px-4 py-2 md:py-2.5 max-w-full" style={{border: '1px solid', borderImage: 'linear-gradient(135deg, #00d4ff, #7c3aed) 1', borderRadius: '0.75rem'}}>
                 <code className="text-cyan-300 text-xs sm:text-sm md:text-base break-all font-mono">{formatAddr(wallet.address)}</code>
               </div>
               <button
@@ -138,14 +151,14 @@ export default function Dashboard() {
             <div className="hidden md:flex items-center justify-center gap-3 flex-wrap">
               <button
                 onClick={() => setShowSend(true)}
-                className="flex items-center justify-center space-x-2 bg-gradient-to-r from-cyan-600 via-purple-600 to-violet-600 hover:from-cyan-700 hover:via-purple-700 hover:to-violet-700 text-white font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl transition-all duration-200 shadow-lg shadow-cyan-500/40 hover:shadow-cyan-500/60 active:scale-95 text-sm md:text-base min-w-[100px]"
+                className="flex items-center justify-center space-x-2 bg-gradient-to-r from-cyan-600 via-purple-600 to-violet-600 hover:from-cyan-700 hover:via-purple-700 hover:to-violet-700 text-white font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl transition-all duration-300 ease-out shadow-lg shadow-cyan-500/40 hover:shadow-cyan-500/60 hover:scale-105 active:scale-95 text-sm md:text-base min-w-[100px] will-change-transform"
               >
                 <Send className="w-4 h-4 md:w-5 md:h-5" />
                 <span>Send</span>
               </button>
               <button
                 onClick={() => setShowReceive(true)}
-                className="flex items-center justify-center space-x-2 bg-[#1a1f3a]/60 hover:bg-[#1a1f3a]/80 text-white font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl transition-all duration-200 active:scale-95 text-sm md:text-base min-w-[100px]"
+                className="flex items-center justify-center space-x-2 bg-[#1a1f3a]/60 hover:bg-[#1a1f3a]/80 text-white font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 text-sm md:text-base min-w-[100px] will-change-transform"
                 style={{border: '1px solid', borderImage: 'linear-gradient(135deg, #00d4ff, #7c3aed) 1', borderRadius: '0.75rem'}}
               >
                 <Download className="w-4 h-4 md:w-5 md:h-5" />
@@ -153,7 +166,7 @@ export default function Dashboard() {
               </button>
               <button
                 onClick={() => setShowTrending(true)}
-                className="flex items-center justify-center space-x-2 bg-[#1a1f3a]/60 hover:bg-[#1a1f3a]/80 text-white font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl transition-all duration-200 active:scale-95 text-sm md:text-base min-w-[100px]"
+                className="flex items-center justify-center space-x-2 bg-[#1a1f3a]/60 hover:bg-[#1a1f3a]/80 text-white font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 text-sm md:text-base min-w-[100px] will-change-transform"
                 style={{border: '1px solid', borderImage: 'linear-gradient(135deg, #00d4ff, #7c3aed) 1', borderRadius: '0.75rem'}}
               >
                 <TrendingUp className="w-4 h-4 md:w-5 md:h-5" />
@@ -162,7 +175,7 @@ export default function Dashboard() {
               <button
                 onClick={refreshBalance}
                 disabled={isLoading}
-                className="p-2.5 md:p-3 bg-[#1a1f3a]/60 hover:bg-[#1a1f3a]/80 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
+                className="p-2.5 md:p-3 bg-[#1a1f3a]/60 hover:bg-[#1a1f3a]/80 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 will-change-transform"
                 style={{border: '1px solid', borderImage: 'linear-gradient(135deg, #00d4ff, #7c3aed) 1', borderRadius: '0.75rem'}}
                 aria-label="Refresh balance"
               >
@@ -172,8 +185,18 @@ export default function Dashboard() {
           </div>
         </div>
 
-          <div className="flex-1">
-            <TransactionHistory />
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+            <div className="flex-1 min-h-0">
+              <TransactionHistory />
+            </div>
+            <div className="flex-1 min-h-0">
+              <div className="bg-black/60 backdrop-blur-xl rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-6 lg:p-8 shadow-2xl shadow-cyan-500/20 flex-1 flex flex-col min-h-0 h-full" style={{border: '2px solid', borderImage: 'linear-gradient(135deg, #00d4ff, #7c3aed, #00d4ff) 1', borderRadius: '1.5rem'}}>
+                <div className="flex items-center justify-between mb-4 md:mb-5 flex-wrap gap-3">
+                  <h2 className="text-xl md:text-2xl font-bold text-white" style={{fontFamily: 'var(--font-space-grotesk)'}}>My Tokens & Assets</h2>
+                </div>
+                <MyTokensAssets />
+              </div>
+            </div>
           </div>
         </div>
       </main>
@@ -242,6 +265,7 @@ export default function Dashboard() {
       {showNetwork && <NetworkSelector onClose={() => setShowNetwork(false)} />}
       {showSettings && <SettingsModal onClose={() => setShowSettings(false)} />}
       {showTrending && <TrendingTokens onClose={() => setShowTrending(false)} />}
+      {showTokenFactory && <TokenFactoryModal onClose={() => setShowTokenFactory(false)} />}
     </div>
   );
 }

@@ -111,7 +111,7 @@ export default function SendModal({ onClose }: { onClose: () => void }) {
           <h2 className="text-xl md:text-2xl font-bold text-white" style={{fontFamily: 'var(--font-space-grotesk)'}}>Send {currentNetwork.currencySymbol}</h2>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-700/50 rounded-xl transition-all duration-200 active:scale-95"
+            className="p-2 hover:bg-slate-700/50 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 will-change-transform"
             aria-label="Close"
           >
             <X className="w-5 h-5 text-purple-400" />
@@ -171,14 +171,14 @@ export default function SendModal({ onClose }: { onClose: () => void }) {
           <div className="flex flex-col sm:flex-row gap-3 pt-4">
             <button
               onClick={onClose}
-              className="flex-1 bg-slate-700/60 hover:bg-slate-700/80 text-white font-semibold py-2.5 md:py-3 px-6 rounded-xl transition-all duration-200 active:scale-95"
+              className="flex-1 bg-slate-700/60 hover:bg-slate-700/80 text-white font-semibold py-2.5 md:py-3 px-6 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 will-change-transform"
             >
               Cancel
             </button>
             <button
               onClick={handleNext}
               disabled={isLoading || !to || !amount}
-              className="flex-1 flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2.5 md:py-3 px-6 rounded-xl transition-all duration-200 active:scale-95 shadow-lg shadow-purple-500/30"
+              className="flex-1 flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 text-white font-semibold py-2.5 md:py-3 px-6 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 shadow-lg shadow-purple-500/30 will-change-transform"
             >
               <span>Review & Sign</span>
               <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />

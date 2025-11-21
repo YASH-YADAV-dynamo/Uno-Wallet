@@ -200,14 +200,14 @@ export default function TransactionConfirmation({
             <button
               onClick={onCancel}
               disabled={isConfirming}
-              className="flex-1 bg-slate-700/60 hover:bg-slate-700/80 disabled:opacity-50 text-white font-semibold py-2.5 md:py-3 px-6 rounded-xl transition-all duration-200 active:scale-95"
+              className="flex-1 bg-slate-700/60 hover:bg-slate-700/80 disabled:opacity-50 disabled:hover:scale-100 text-white font-semibold py-2.5 md:py-3 px-6 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 will-change-transform"
             >
               Cancel
             </button>
             <button
               onClick={handleConfirm}
               disabled={isConfirming || isEstimating || hasInsufficientFunds()}
-              className="flex-1 flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2.5 md:py-3 px-6 rounded-xl transition-all duration-200 active:scale-95 shadow-lg shadow-purple-500/30"
+              className="flex-1 flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 text-white font-semibold py-2.5 md:py-3 px-6 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 shadow-lg shadow-purple-500/30 will-change-transform"
             >
               {isConfirming ? (
                 <>

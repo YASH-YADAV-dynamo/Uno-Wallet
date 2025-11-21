@@ -77,14 +77,14 @@ export default function NetworkSelector({ onClose }: { onClose: () => void }) {
           <div className="flex items-center space-x-3">
             <button
               onClick={() => setShowAddNetwork(true)}
-              className="p-2.5 bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 rounded-xl transition-all duration-200 active:scale-95 shadow-lg shadow-cyan-500/30"
+              className="p-2.5 bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 shadow-lg shadow-cyan-500/30 will-change-transform"
               aria-label="Add network"
             >
               <Plus className="w-5 h-5 text-white" />
             </button>
             <button
               onClick={onClose}
-              className="p-2.5 hover:bg-slate-800/50 rounded-xl transition-all duration-200 active:scale-95"
+              className="p-2.5 hover:bg-slate-800/50 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 will-change-transform"
               style={{border: '1px solid', borderImage: 'linear-gradient(135deg, #00d4ff, #7c3aed) 1', borderRadius: '0.75rem'}}
               aria-label="Close"
             >
@@ -197,7 +197,7 @@ export default function NetworkSelector({ onClose }: { onClose: () => void }) {
             {networks.map((network) => (
               <div
                 key={network.chainId}
-                className={`flex items-center justify-between p-5 rounded-2xl transition-all duration-200 cursor-pointer ${
+                className={`flex items-center justify-between p-5 rounded-2xl transition-all duration-300 ease-out cursor-pointer hover:scale-[1.02] active:scale-[0.98] will-change-transform ${
                   currentNetwork.chainId === network.chainId
                     ? 'bg-cyan-500/10'
                     : 'bg-black/40 hover:bg-black/60'
@@ -229,7 +229,7 @@ export default function NetworkSelector({ onClose }: { onClose: () => void }) {
                         e.stopPropagation();
                         handleRemoveNetwork(network.chainId);
                       }}
-                      className="p-2.5 hover:bg-red-600/20 rounded-xl transition-all duration-200 active:scale-95"
+                      className="p-2.5 hover:bg-red-600/20 rounded-xl transition-all duration-300 ease-out hover:scale-105 active:scale-95 will-change-transform"
                       style={{border: '1px solid', borderImage: 'linear-gradient(135deg, #ef4444, #dc2626) 1', borderRadius: '0.75rem'}}
                     >
                       <Trash2 className="w-4 h-4 text-red-400" />
